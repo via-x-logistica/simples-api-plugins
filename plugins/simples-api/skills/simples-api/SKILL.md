@@ -197,16 +197,16 @@ Resposta (200), de São Bernardo do Campo a Santos, de carro:
   "routing_profile": "car",
   "legal": true,
   "restrictions": [],
-  "departure_at": "2026-11-19T16:43:36-03:00",
-  "total_cents": 4060,
+  "departure_at": "2026-12-09T01:10:38-03:00",
+  "total_cents": 2030,
   "currency": "BRL",
   "complete": true,
   "tolls": [
     {
-      "type": "plaza", "id": "887c9792-1c79-4c2f-ac15-6ab36fc30417", "name": "Riacho Grande",
-      "direction": null, "operator": "Ecovias Imigrantes", "road": "SP-150;BR-050", "km": 31.106,
-      "state": "SP", "lat": -23.7893825, "lng": -46.5196759,
-      "price_cents": 4060, "category": "car_2", "axles": 2, "valid_from": "2026-07-01",
+      "type": "plaza", "id": "debc90a7-8b31-4447-a4be-bcf59e54ff69", "name": "Riacho Grande Sul",
+      "direction": "Sentido Litoral", "operator": "Ecovias Imigrantes", "road": "SP-150", "km": 33.61,
+      "state": "SP", "lat": -23.80836, "lng": -46.508819,
+      "price_cents": 2030, "category": "car_2", "axles": 2, "valid_from": "2026-12-01",
       "free_flow": null, "charged_at": null, "band": null, "tag_discount": null
     }
   ],
@@ -222,7 +222,7 @@ Como ler a resposta:
 - `routing_profile` e `legal`: caminhão e ônibus são roteados com perfil próprio (dimensões típicas pelos eixos cobrados) e desviam das restrições a pesados em vigor na hora em que passariam por elas. `restrictions[]` lista as regras que moldaram a rota (`honored: true`) e as que a rota ainda atravessa (`honored: false`), cada uma com `kind`, `road`, `city`, `state`, `window` e `message`. Quando não há caminho que respeite as regras, vem a rota de um carro com `legal: false`, o aviso `TRUCK_RULE_UNAVOIDABLE` e sem cobrança. Carro e moto sempre vêm com `restrictions: []`.
 - `vehicle.stretches` numera os trechos pelos pontos do pedido: 0 é a origem, 1 a n as paradas, n+1 o destino. Cada item de `tolls` diz a categoria e os eixos cobrados no seu trecho.
 
-O mesmo trajeto com `{"type": "truck", "axles": 5}` devolve `routing_profile: "truck"`, `category: "commercial_5"` e R$ 203,00 em Riacho Grande, descendo pela Anchieta, porque a Imigrantes proíbe pesados na descida.
+O mesmo trajeto com `{"type": "truck", "axles": 5}` devolve `routing_profile: "truck"`, `category: "commercial_5"` e R$ 101,50 no pórtico Riacho Grande Sul, descendo pela Anchieta, porque a Imigrantes proíbe pesados na descida.
 
 Custa R$ 0,10 por rota calculada com todas as praças tarifadas (`complete: true`) e legal para o veículo (`legal: true`), inclusive rota sem pedágio. Com `plate`, mais R$ 0,10 pelos dados do veículo, no mesmo lançamento (R$ 0,20 no total). Rota incompleta ou sem caminho legal não é cobrada; com `plate`, cobra só os R$ 0,10 dos dados, que vêm na resposta. Sem rota entre os pontos (404), placa sem dados (404, `VEHICLE_NOT_FOUND`), dados inválidos (422) e cálculo ou consulta indisponível (503) não são cobrados.
 
