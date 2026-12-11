@@ -12,7 +12,7 @@ A consulta pela placa traz marca, modelo, versão, ano, cor, combustível, munic
 No Claude Code:
 
 ```
-/plugin marketplace add via-x-logistica/simples-api-plugins
+/plugin marketplace add via-x-tech/simples-api-plugins
 /plugin install simples-api@simples-api
 ```
 

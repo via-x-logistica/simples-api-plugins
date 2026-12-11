@@ -431,7 +431,7 @@ Para um agente de IA usar a API direto, sem escrever código, existe o servidor 
 No Claude Code, o plugin instala esta skill e o servidor MCP juntos, e pede a key na instalação:
 
 ```
-/plugin marketplace add via-x-logistica/simples-api-plugins
+/plugin marketplace add via-x-tech/simples-api-plugins
 /plugin install simples-api@simples-api
 ```
 
